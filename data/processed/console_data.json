@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-10-02 11:36:20",
+  "last_updated": "2026-12-02 08:09:29",
   "tmicc_financials": {
     "source": "real",
     "items": [
@@ -20892,6 +20892,121 @@
       "Organic sales growth swung from +2.3% to +9.8% in consecutive years (FY2023 to FY2024) \u2014 more volatile year-to-year than the 3-5% medium-term guidance suggests once it's averaged out.",
       "FY2025's +4.2% organic growth translated to essentially flat reported revenue (EUR7.9bn vs EUR7.947bn in FY2024) \u2014 a real currency-translation gap worth flagging before quoting organic growth figures at face value.",
       "AMEA holds ~25% of group revenue but delivers the highest margin (22.9%) and fastest growth of any region \u2014 a real, quantified case that the growth story is currently underweighted in the portfolio, not absent from it."
+    ]
+  },
+  "scenario_mapping": {
+    "generated_date": "2026-12-02",
+    "framing_note": "ANALYSIS, not fact; same framing as magnum_consultant_brief.json and magnum_revenue_scenario.json. Each scenario below is a selectable rephrasing of one of the 7 disclosed_risk_factors already in magnum_ecosystem.json. The mitigation field cites a real, already-sourced initiative from magnum_strategic_commitments.json or magnum_ecosystem.json's brand_portfolio where a genuine link exists; where no initiative names that risk specifically, mitigation.found is false and no link is invented. timeline_keywords are plain substrings matched (case-insensitive) against each correlated_timeline.json event's own event text and actor field at render time; scenarios with no real matching event are left to report that honestly rather than forcing a weak match.",
+    "scenarios": [
+      {
+        "id": "unilever",
+        "scenario_label": "Unilever relationship changes",
+        "risk_index": 0,
+        "timeline_keywords": [
+          "unilever",
+          "demerger"
+        ],
+        "mitigation": {
+          "found": false,
+          "note": "No specific disclosed mitigation initiative found this pass. The Annual Report names this as a transition-dependency risk without a named counter-initiative."
+        }
+      },
+      {
+        "id": "packaging",
+        "scenario_label": "New packaging / plastic regulation",
+        "risk_index": 1,
+        "timeline_keywords": [
+          "packaging",
+          "plastic"
+        ],
+        "mitigation": {
+          "found": true,
+          "confidence": "estimated",
+          "text": "No packaging-specific initiative is named. The closest related commitment is the productivity pillar's general goal to \"optimise supply chain end-to-end to improve capacity utilisation, service, and cost\" (group_strategy_pillars.productivity); not a packaging-specific programme.",
+          "source_ref": "group_strategy_pillars.productivity"
+        }
+      },
+      {
+        "id": "customer",
+        "scenario_label": "A major retail customer disengages",
+        "risk_index": 2,
+        "timeline_keywords": [],
+        "mitigation": {
+          "found": true,
+          "confidence": "estimated",
+          "text": "No initiative is named specifically as a customer-relationship fix. The closest related commitment is the \"Digitally-led demand creation model\", a named cross-regional initiative aimed at retail/shopper demand generation rather than account relationships directly.",
+          "source_ref": "cross_cutting_initiatives: Digitally-led demand creation model"
+        }
+      },
+      {
+        "id": "commodity",
+        "scenario_label": "Cocoa / dairy price spike",
+        "risk_index": 3,
+        "timeline_keywords": [
+          "cocoa",
+          "dairy",
+          "commodity",
+          "milk price"
+        ],
+        "mitigation": {
+          "found": true,
+          "confidence": "real",
+          "text": "The 500 million productivity programme (launched 2024, medium-term savings target) is TMICC's own named cost-offset commitment; not commodity-hedging specifically, but the real, cited lever against margin pressure from input-cost volatility.",
+          "source_ref": "headline_commitments: commit-savings"
+        }
+      },
+      {
+        "id": "coldchain",
+        "scenario_label": "Cold-chain disruption (extreme weather, logistics)",
+        "risk_index": 4,
+        "timeline_keywords": [
+          "cold-chain",
+          "cold chain",
+          "flood",
+          "hurricane",
+          "drought"
+        ],
+        "mitigation": {
+          "found": true,
+          "confidence": "real",
+          "text": "The India cold-chain and freezer-cabinet build-out is a named, specific initiative directly addressing cold-chain infrastructure, though scoped to India rather than globally; the CEO has publicly attributed India's weak profitability to this specific gap.",
+          "source_ref": "cross_cutting_initiatives: India cold-chain and freezer-cabinet build-out"
+        }
+      },
+      {
+        "id": "carbon",
+        "scenario_label": "Carbon tax on freezer cabinets",
+        "risk_index": 5,
+        "timeline_keywords": [
+          "carbon",
+          "cabinet",
+          "freezer",
+          "emission"
+        ],
+        "mitigation": {
+          "found": true,
+          "confidence": "real",
+          "text": "Cabinet and frontline digitalisation is named as a priority in every region (Group, Americas, Europe) and directly connects to this risk: the 3-million-unit freezer cabinet fleet is TMICC's single largest emissions category, and isn't even owned by TMICC.",
+          "source_ref": "cross_cutting_initiatives: Cabinet and frontline digitalisation"
+        }
+      },
+      {
+        "id": "glp1",
+        "scenario_label": "GLP-1 / weight-loss drug adoption accelerates",
+        "risk_index": 6,
+        "timeline_keywords": [
+          "glp-1",
+          "weight-loss",
+          "weight loss",
+          "ozempic"
+        ],
+        "mitigation": {
+          "found": true,
+          "confidence": "real",
+          "text": "Calorie-control and high-protein product expansion (Americas) is named explicitly as connecting to this risk. Two real brands already carry this positioning: Yasso (acquired 2023, ~\u20ac362m carrying value) and Breyers Carb Smart, both described in the Annual Report as Better-For-You lines.",
+          "source_ref": "cross_cutting_initiatives: Calorie-control and high-protein product expansion (Americas); brand_portfolio: Yasso, Breyers"
+        }
+      }
     ]
   }
 }

@@ -47,6 +47,7 @@ frozen-dessert-dashboard/
 │   │   ├── nutrition/        #   legacy, unused — superseded by magnum_innovation_signals.json
 │   │   ├── market/           #   TMICC Financial Performance (8 files used; 3 legacy)
 │   │   ├── magnum_revenue_scenario.json       # ANALYSIS: 2027-2030 revenue range, built from guidance
+│   ├── magnum_scenario_mapping.json       # ANALYSIS: 7 scenarios -> disclosed risk -> cited mitigation
 │   │   ├── sentiment/        #   legacy, unused — see data/raw/README.md
 │   │   ├── demographics/     #   legacy, unused
 │   │   └── command_center/   #   legacy, unused
@@ -57,13 +58,14 @@ frozen-dessert-dashboard/
 │   ├── magnum_correlated_timeline.md     # narrative version of magnum_correlated_timeline.json
 │   ├── magnum_strategic_commitments.md   # narrative version of magnum_strategic_commitments.json
 │   ├── magnum_consultant_brief.md        # narrative version of magnum_consultant_brief.json
-│   └── magnum_annual_report_analysis.md  # narrative version of magnum_annual_report_analysis.json
+│   ├── magnum_annual_report_analysis.md  # narrative version of magnum_annual_report_analysis.json
+│   └── calculator_methodology.md         # Brand/Scenario/Revenue modes: exactly what each computes
 └── README.md
 ```
 
 ## Navigation
 
-The page is a tab-based single-pager, not a stacked scroll of every panel — click a tab across the top (News / Ecosystem / Strategy / Timeline / Financials / 10-K Analyzer / Brief) to switch pages; the last tab you viewed is remembered (`localStorage`) across reloads. Within a page, individual items still click-to-expand (native `<details>`/`<summary>`, no custom JS toggle needed) — the tabs replace the *outer* show/hide that used to wrap each whole panel, not the inner per-item expand.
+The page is a tab-based single-pager, not a stacked scroll of every panel — click a tab across the top (News / Ecosystem / Strategy / Timeline / Financials / 10-K Analyzer / Brief / Calculator) to switch pages; the last tab you viewed is remembered (`localStorage`) across reloads. Within a page, individual items still click-to-expand (native `<details>`/`<summary>`, no custom JS toggle needed) — the tabs replace the *outer* show/hide that used to wrap each whole panel, not the inner per-item expand.
 
 ## What's in each tab
 
@@ -76,6 +78,7 @@ The page is a tab-based single-pager, not a stacked scroll of every panel — cl
 | Financials | Unilever/TMICC full-year results disclosures (real, 2022-2025) + a 2026-2030 range built from TMICC's own guidance | real + labeled analysis for the forward range |
 | 10-K Analyzer | FY2025 down to FY2022, dropdown-selectable by year — FY2025 from the real Annual Report (Form 20-F), FY2022-2024 from combined carve-out financials in the pre-listing registration statement | real, first-party |
 | Brief | This project's own synthesis, built on all of the above | **analysis/judgment — not a TMICC fact, deliberately kept in its own file so it's never confused with one** |
+| Calculator | Brand mode + Scenario mode read the Ecosystem/Strategy/Timeline data already above; Revenue mode re-derives the Financials tab's own low/high band from a live slider | same confidence as whichever tab each mode reads from; see `docs/calculator_methodology.md` |
 
 Production & Sales Trend (Eurostat NACE C1052, Germany) is **removed from view for now** — see "The ground-up rebuild" below.
 
@@ -230,6 +233,16 @@ The brief: streamline the dashboard around one question — would a consultant l
 - **A real, quotable finding drives the whole framing**: FY2025's +4.2% organic sales growth produced essentially *flat* reported revenue (€7.9bn vs FY2024's €7.947bn) — a genuine currency-translation gap, not a data error. The scenario's own caveat says plainly that this could recur and pull reported revenue below even the low end of the band despite TMICC hitting its organic-growth guidance.
 - **"What's shaping the 2027-2030 range"** — real, cited, two-sided drivers: AMEA's underweighted-but-highest-margin position, premiumisation, emerging-market headroom, and penetration in low-per-capita markets on the upside; the FX-translation gap, the real and disclosed GLP-1/weight-loss-drug demand risk, and FY2022/23's price-led-growth ceiling (volume actually went negative both years) on the downside. Nothing invented — every driver traces to a fact already sourced elsewhere in this project.
 - **2020 is acknowledged honestly, not charted as a number**: Ice Cream wasn't yet Unilever's own standalone reporting segment that year, so no precise figure exists — but a real, sourced qualitative note (pandemic out-of-home collapse, in-home/better-for-you shift) sits next to the chart as the historical precedent for "channel mix isn't static."
+
+## Round 9 (2 Dec 2026): a Calculator tab; select something, get a live result
+
+Every other tab answers "what's true"; this one answers "what if." Three modes, all computed client-side from data already fetched for the other tabs; no new facts invented, no new network calls.
+
+- **Brand mode**: select any of TMICC's 11 real brands (`magnum_ecosystem.json`'s `brand_portfolio`) and get a card with its founding/acquisition year, disclosed carrying value (where stated), and whether its own note flags it "Better-For-You"/"Carb Smart"/"high-protein" — if so, the card names the GLP-1/weight-loss-drug demand risk it hedges against; if not, it says so honestly rather than forcing a link.
+- **Scenario mode**: select one of 7 what-if scenarios, each a rephrasing of one of the 7 `disclosed_risk_factors` already in the Ecosystem tab. The result shows the disclosed risk itself, TMICC's own real cited mitigation where one exists (new: `data/raw/magnum_scenario_mapping.json`, ANALYSIS not fact, same framing as the Consultant's Brief), and any real `correlated_timeline.json` events matched by keyword. Two of the seven mitigations are an honest "not found this pass" rather than a forced link, and three scenarios surface zero matching timeline events for the same reason.
+- **Revenue mode**: a live slider on organic growth %, recomputing projected 2026-2030 revenue from the real FY2025 base via the same compounding math already behind the Financials tab's low/high band (verified against `magnum_revenue_scenario.json`'s own precomputed numbers before shipping). Moving outside TMICC's own disclosed 3-5% guidance is labeled "Off TMICC's own guidance" directly on the result card, not left for the viewer to notice.
+
+New `data/raw/magnum_scenario_mapping.json` and `docs/calculator_methodology.md`; `data_pipeline.py` gained `load_scenario_mapping()`; everything else reuses data already in the pipeline's existing payload keys (`ecosystem`, `strategic_commitments`, `correlated_timeline`, `revenue_scenario`).
 
 ## Customizing
 

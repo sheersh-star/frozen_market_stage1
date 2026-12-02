@@ -404,12 +404,21 @@ def load_annual_report_analysis():
 
 
 def load_revenue_scenario():
-    """ANALYSIS, not fact — a 2027-2030 revenue range built from TMICC's own
+    """ANALYSIS, not fact; a 2027-2030 revenue range built from TMICC's own
     guidance, not a TMICC forecast. Kept in its own file for the same reason
     as the Consultant's Brief, and rendered in the Financials tab with
     explicit scenario/fact labeling rather than merged into the real
     reported-revenue series."""
     real_file = RAW_DIR / "magnum_revenue_scenario.json"
+    return _read_json(real_file) if real_file.exists() else None
+
+
+def load_scenario_mapping():
+    """ANALYSIS, not fact; a small editorial mapping from each of the 7
+    disclosed_risk_factors (magnum_ecosystem.json) to a real cited mitigation
+    (or an honest "none found") plus timeline keyword filters. Powers the
+    Scenario mode of the Calculator tab."""
+    real_file = RAW_DIR / "magnum_scenario_mapping.json"
     return _read_json(real_file) if real_file.exists() else None
 
 
@@ -471,6 +480,10 @@ def generate_market_data():
     if revenue_scenario:
         payload["revenue_scenario"] = revenue_scenario
 
+    scenario_mapping = load_scenario_mapping()
+    if scenario_mapping:
+        payload["scenario_mapping"] = scenario_mapping
+
     with open(OUT_FILE, "w") as f:
         json.dump(payload, f, indent=2)
 
@@ -513,6 +526,10 @@ def generate_market_data():
         print(f"  - revenue_scenario       {len(revenue_scenario.get('scenario_eur_billion', []))} years projected, base FY{revenue_scenario.get('base_year',{}).get('fiscal_year','?')}")
     else:
         print("  - revenue_scenario       not present (data/raw/magnum_revenue_scenario.json missing)")
+    if scenario_mapping:
+        print(f"  - scenario_mapping       {len(scenario_mapping.get('scenarios', []))} scenarios mapped to disclosed risks")
+    else:
+        print("  - scenario_mapping       not present (data/raw/magnum_scenario_mapping.json missing)")
 
 
 if __name__ == "__main__":
